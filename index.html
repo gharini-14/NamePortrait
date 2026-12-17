@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Name Portrait Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <header class="hero">
+            <h1>Name Portrait Studio</h1>
+            <p class="lede">Upload a photo and type a name. Your face is rebuilt letter by letter from that name &ndash;
+                bigger, bolder letters where the photo is dark, tiny or missing letters where it is light.</p>
+        </header>
+
+        <main class="layout">
+            <!-- ============ Controls ============ -->
+            <section class="card controls" aria-label="Portrait settings">
+                <div id="msg" class="msg" role="alert" hidden></div>
+
+                <h2>Photo</h2>
+                <div id="dropzone" class="drop" tabindex="0" role="button"
+                    aria-label="Upload a photo. Click or drop an image here.">
+                    <input type="file" id="file" accept="image/*" hidden>
+                    <div id="dropEmpty" class="drop-empty">
+                        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor"
+                            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+                        </svg>
+                        <strong>Drop a photo here</strong>
+                        <span>or click to browse (JPG, PNG, WebP)</span>
+                    </div>
+                    <img id="preview" alt="Preview of your uploaded photo" hidden>
+                </div>
+
+                <h2>Text</h2>
+                <input id="text" class="text-input" type="text" maxlength="40" placeholder="HARINI" autocomplete="off"
+                    aria-label="Name or custom text">
+                <p class="hint">Repeats across the whole portrait. Spaces are skipped so letters flow without gaps.</p>
+
+                <h2>Style</h2>
+                <div class="grid2">
+                    <label class="field"><span>Text size</span><output></output>
+                        <input type="range" id="size" min="6" max="28" step="1" value="12" data-unit=" px"></label>
+                    <label class="field"><span>Letter spacing</span><output></output>
+                        <input type="range" id="spacing" min="0.6" max="1.6" step="0.05" value="1"
+                            data-unit="&times;"></label>
+                    <label class="field"><span>Resolution</span><output></output>
+                        <input type="range" id="cols" min="40" max="260" step="2" value="120"
+                            data-unit=" letters wide"></label>
+                    <label class="field"><span>Text density</span><output></output>
+                        <input type="range" id="density" min="0" max="100" step="1" value="50" data-unit="%"></label>
+                    <label class="field"><span>Facial detail</span><output></output>
+                        <input type="range" id="detail" min="0" max="2" step="0.1" value="0.8" data-unit=""></label>
+                    <label class="field"><span>Output quality</span>
+                        <select id="quality">
+                            <option value="1">Standard (1&times;)</option>
+                            <option value="2" selected>High (2&times;)</option>
+                            <option value="3">Ultra (3&times;)</option>
+                        </select></label>
+                    <label class="field"><span>Typeface</span>
+                        <select id="font">
+                            <option value="ui-monospace, 'Courier New', monospace">Monospace</option>
+                            <option value="'Helvetica Neue', Arial, sans-serif">Sans-serif</option>
+                            <option value="Georgia, 'Times New Roman', serif">Serif</option>
+                        </select></label>
+                    <div class="field colors">
+                        <span>Colors</span>
+                        <div class="swatches">
+                            <label title="Text color"><input type="color" id="fg"
+                                    value="#14161c"><small>Text</small></label>
+                            <label title="Background color"><input type="color" id="bg"
+                                    value="#fbfbf8"><small>Paper</small></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <fieldset class="seg" aria-label="Color mode">
+                        <label><input type="radio" name="mode" value="mono" checked><span>Monochrome</span></label>
+                        <label><input type="radio" name="mode" value="color"><span>Colored</span></label>
+                    </fieldset>
+                    <label class="check"><input type="checkbox" id="invert"><span>Invert brightness</span></label>
+                </div>
+                <p id="invertTip" class="hint" hidden>Light text on a dark background? Turn on Invert so the face
+                    doesn't appear as a negative.</p>
+
+                <div class="actions">
+                    <button id="generate" class="btn primary" type="button">Generate Portrait</button>
+                    <button id="reset" class="btn ghost" type="button">Reset</button>
+                </div>
+                <p id="dirty" class="hint" hidden>Settings changed. Generate again to apply them.</p>
+            </section>
+
+            <!-- ============ Output ============ -->
+            <section class="card stage-card" id="outputCard" aria-label="Portrait output">
+                <div class="stage-head">
+                    <h2>Portrait</h2>
+                    <button id="download" class="btn" type="button" disabled>Download PNG</button>
+                </div>
+                <div id="stage" class="stage">
+                    <div id="placeholder" class="placeholder">
+                        <p>Your portrait appears here.</p>
+                        <span>Every Generate click makes a fresh variation.</span>
+                    </div>
+                    <div id="loader" class="loader" hidden>
+                        <div class="spinner" aria-hidden="true"></div>
+                        <span id="pct" role="status">Analysing photo&hellip;</span>
+                    </div>
+                </div>
+                <p id="meta" class="meta"></p>
+                <div id="history" class="history" aria-label="Generated variations"></div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
